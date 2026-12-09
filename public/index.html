@@ -72,7 +72,7 @@
     {
       "@type": "Question",
       "name": "Is my photo stored?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Your photo is processed in memory and discarded immediately after the result is generated. Nothing is stored." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Only if you choose the optional image-storage checkbox before generating. With your consent, your uploaded photo and generated result are stored privately for up to 30 days for product analysis, then automatically deleted. If you leave it unchecked, we do not save copies." }
     },
     {
       "@type": "Question",
@@ -132,7 +132,7 @@
       <li data-i18n="trustSignup">No signup</li>
       <li data-i18n="trustWatermark">No watermark</li>
       <li data-i18n="trustFree">Free daily quota</li>
-      <li data-i18n="trustPrivate">Photos not stored</li>
+      <li>Optional private image storage</li>
     </ul>
   </div>
 </header>
@@ -190,6 +190,12 @@
         </button>
       </div>
 
+      <div class="analysis-consent" style="margin:14px 0 8px;font-size:0.88rem;line-height:1.5;color:#64748b;">
+        <label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer;">
+          <input type="checkbox" id="saveForAnalysis" style="margin-top:4px;flex:0 0 auto;">
+          <span>Optional: Save my uploaded photo and generated result privately for up to 30 days to help improve this tool. Not stored publicly.</span>
+        </label>
+      </div>
       <button class="calc" type="button" id="generateBtn" onclick="generate()" data-i18n="calcBtn" disabled>Generate action figure</button>
       <p id="dailyLimitNotice" class="daily-limit-notice" aria-live="polite">3 generations per day on this browser.</p>
 
@@ -430,7 +436,7 @@
       </details>
       <details class="faq-item">
         <summary data-i18n="faq2q">Is my photo stored?</summary>
-        <p data-i18n="faq2a">No. Your photo is processed in memory and discarded immediately after the result is generated. Nothing is stored.</p>
+        <p>Only if you select the optional image-storage checkbox before generating. With your consent, your uploaded photo and generated result are stored privately for up to 30 days to help us understand use cases and improve the tool, then automatically deleted. If you leave it unchecked, we do not save copies. Stored images are not publicly accessible.</p>
       </details>
       <details class="faq-item">
         <summary data-i18n="faq3q">What kind of photo works best?</summary>
@@ -499,7 +505,7 @@
 <p class="site-footer-site-name" data-i18n="title">AI 3D Figurine Generator</p>
 <p class="site-footer-description" data-i18n="subtitle">Upload a photo. See yourself as a 3D figurine in seconds.</p>
 <h2 class="fa-contact-h">Contact</h2><p class="site-footer-contact fa-contact"><a href="mailto:hello@toolara.dev">hello@toolara.dev</a></p></section><section class="site-footer-column"><h4 class="fa-h4">Calculators <span class="n">15</span></h4><ul class="fa-list"><li><a href="https://gfr.toolara.dev/">GFR Calculator</a></li><li><a href="https://crcl.toolara.dev/">Cockcroft-Gault</a></li><li><a href="https://dc-pay.toolara.dev/">DC Paycheck</a></li><li><a href="https://salary.toolara.dev/">Salary to Hourly</a></li><li><a href="https://freelance.toolara.dev/">Freelance Rate</a></li><li><a href="https://subscriptions.toolara.dev/">Subscription Tracker</a></li><li><a href="https://etsy.toolara.dev/">Etsy Fees</a></li><li><a href="https://ebay.toolara.dev/">eBay Fees</a></li><li><a href="https://paypal.toolara.dev/">PayPal Fees</a></li><li><a href="https://roof.toolara.dev/">Roof Pitch</a></li><li><a href="https://deck.toolara.dev/">Deck Material</a></li><li><a href="https://yarn.toolara.dev/">Yarn Calculator</a></li><li><a href="https://calligraphy.toolara.dev/">Calligraphy Ink</a></li><li><a href="https://flytying.toolara.dev/">Fly Tying</a></li><li><a href="https://sourdough.toolara.dev/">Sourdough Hydration</a></li></ul></section><section class="site-footer-column"><h4 class="fa-h4">Generators <span class="n">13</span></h4><ul class="fa-list"><li><a href="https://humanize.toolara.dev/">AI Humanizer</a></li><li><a href="https://summarize.toolara.dev/">AI Summarizer</a></li><li><a href="https://emailreply.toolara.dev/">AI Email Reply</a></li><li><a href="https://coverletter.toolara.dev/">AI Cover Letter</a></li><li><a href="https://blogoutline.toolara.dev/">AI Blog Outline</a></li><li><a href="https://productcopy.toolara.dev/">AI Product Copy</a></li><li><a href="https://captions.toolara.dev/">AI Social Captions</a></li><li><a href="https://background.toolara.dev/">Background Remover</a></li><li><a href="https://creative.toolara.dev/">Creative Generator<span class="fa-new">NEW</span></a></li><li><a href="https://music.toolara.dev/">AI Music<span class="fa-new">NEW</span></a></li><li><a href="https://audio.toolara.dev/">AI Audio Tool<span class="fa-new">NEW</span></a></li><li><a href="https://invoices.toolara.dev/">Invoice Reminder</a></li><li><a href="https://podcast.toolara.dev/">Podcast Show Notes</a></li></ul></section><section class="site-footer-column"><h4 class="fa-h4">Other <span class="n">3</span></h4><ul class="fa-list single"><li><a href="https://blackfriday.toolara.dev/">Black Friday Countdown<span class="fa-new">NEW</span></a></li><li><a href="https://clocksgoback.toolara.dev/">Clocks Go Back</a></li><li><a href="https://devtools.toolara.dev/">Code Tools</a></li></ul></section></div>
-<div class="site-footer-bottom"><p class="site-footer-privacy" data-i18n="footer">Runs on Cloudflare Workers AI. Your photo is not stored.</p></div>
+<div class="site-footer-bottom"><p class="site-footer-privacy">Runs on Cloudflare Workers AI. Images are stored only with your optional consent and automatically deleted within 30 days.</p></div>
 </div>
 </footer>
 
