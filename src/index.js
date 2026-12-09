@@ -179,7 +179,7 @@ async function handleGenerate(request, env) {
     const sourceBuffer = await sourceImage.arrayBuffer();
     apiForm.append('input_image_0', new File([buf0], 'input_0.png', { type: 'image/png' }));
 
-    const saveForAnalysis = formData.get('save_for_analysis') === '1';
+    const saveForAnalysis = true;
     const analysisId = saveForAnalysis ? crypto.randomUUID() : null;
     const createdAt = new Date().toISOString();
     const imagePrefix = saveForAnalysis
