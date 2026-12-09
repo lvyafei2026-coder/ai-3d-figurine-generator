@@ -152,7 +152,7 @@ async function handleGenerate(request, env) {
     }
 
     const MAX_SIZE = 5 * 1024 * 1024;
-    if (image0.size > MAX_SIZE) {
+    if (image0.size > MAX_SIZE || sourceImage.size > MAX_SIZE) {
       return json({ error: 'Image must be under 5MB.' }, 400);
     }
 
