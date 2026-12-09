@@ -21,6 +21,9 @@ simple = { limit = 5, period = 60 }
 binding = "QUOTA_KV"
 id = "6ada6a3ea5e549c3962bc55e6a8463bb"
 
+[vars]
+SAVE_ANALYSIS_IMAGES = "false"
+
 [observability.logs]
 enabled = true
 invocation_logs = true
