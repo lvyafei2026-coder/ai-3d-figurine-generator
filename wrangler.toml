@@ -22,7 +22,7 @@ binding = "QUOTA_KV"
 id = "6ada6a3ea5e549c3962bc55e6a8463bb"
 
 [vars]
-SAVE_ANALYSIS_IMAGES = "false"
+SAVE_ANALYSIS_IMAGES = "true"
 
 [observability.logs]
 enabled = true
