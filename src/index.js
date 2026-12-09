@@ -146,13 +146,14 @@ async function handleGenerate(request, env) {
     const sceneKey = formData.get('scene') || 'studio';
     const image0 = formData.get('image_0');
     const sourceImage = formData.get('source_image') || image0;
+    const saveForAnalysis = env.SAVE_ANALYSIS_IMAGES === 'true';
 
     if (!image0 || !(image0 instanceof File)) {
       return json({ error: 'Please upload a photo.' }, 400);
     }
 
     const MAX_SIZE = 5 * 1024 * 1024;
-    if (image0.size > MAX_SIZE || sourceImage.size > MAX_SIZE) {
+    if (image0.size > MAX_SIZE || (saveForAnalysis && sourceImage.size > MAX_SIZE)) {
       return json({ error: 'Image must be under 5MB.' }, 400);
     }
 
@@ -176,10 +177,9 @@ async function handleGenerate(request, env) {
     apiForm.append('height', '1024');
 
     const buf0 = await image0.arrayBuffer();
-    const sourceBuffer = await sourceImage.arrayBuffer();
     apiForm.append('input_image_0', new File([buf0], 'input_0.png', { type: 'image/png' }));
 
-    const saveForAnalysis = true;
+    const sourceBuffer = saveForAnalysis ? await sourceImage.arrayBuffer() : null;
     const analysisId = saveForAnalysis ? crypto.randomUUID() : null;
     const createdAt = new Date().toISOString();
     const imagePrefix = saveForAnalysis
