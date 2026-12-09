@@ -11,6 +11,10 @@ export default {
       return Response.redirect(new URL(appBase + '/', url.origin), 301);
     }
 
+    if (url.pathname === '/') {
+      return env.ASSETS.fetch(new URL('/index.html', url.origin));
+    }
+
     if (url.pathname.includes('/api/') && request.method === 'POST') {
       return handleApi(request, env, url);
     }
