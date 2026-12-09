@@ -24,3 +24,7 @@ id = "6ada6a3ea5e549c3962bc55e6a8463bb"
 [observability.logs]
 enabled = true
 invocation_logs = true
+
+[[r2_buckets]]
+binding = "ANALYSIS_IMAGES"
+bucket_name = "figurine-user-images"
