@@ -177,6 +177,31 @@ async function handleGenerate(request, env) {
     const buf0 = await image0.arrayBuffer();
     apiForm.append('input_image_0', new File([buf0], 'input_0.png', { type: 'image/png' }));
 
+    const saveForAnalysis = formData.get('save_for_analysis') === '1';
+    const analysisId = saveForAnalysis ? crypto.randomUUID() : null;
+    const createdAt = new Date().toISOString();
+    const imagePrefix = saveForAnalysis
+      ? 'consented/' + createdAt.slice(0, 10).replace(/-/g, '/') + '/' + analysisId
+      : null;
+
+    if (saveForAnalysis) {
+      try {
+        await env.ANALYSIS_IMAGES.put(imagePrefix + '/input.png', buf0, {
+          httpMetadata: { contentType: 'image/png' },
+          customMetadata: {
+            kind: 'input',
+            analysisId,
+            style: String(styleKey),
+            scene: String(sceneKey),
+            createdAt,
+            retentionDays: '30'
+          }
+        });
+      } catch (storageError) {
+        console.error('Analysis input image storage failed:', storageError.message);
+      }
+    }
+
     // 官方要求：用 Request 序列化 FormData，以生成正确的 Content-Type 边界[citation:1][citation:19]
     const formRequest = new Request('http://dummy', {
       method: 'POST',
@@ -196,6 +221,25 @@ async function handleGenerate(request, env) {
         quotaReserved = false;
       }
       return json({ error: 'Generation failed. Please try again.' }, 500);
+    }
+
+    if (saveForAnalysis) {
+      try {
+        const outputBytes = Uint8Array.from(atob(response.image), char => char.charCodeAt(0));
+        await env.ANALYSIS_IMAGES.put(imagePrefix + '/result.png', outputBytes, {
+          httpMetadata: { contentType: 'image/png' },
+          customMetadata: {
+            kind: 'result',
+            analysisId,
+            style: String(styleKey),
+            scene: String(sceneKey),
+            createdAt,
+            retentionDays: '30'
+          }
+        });
+      } catch (storageError) {
+        console.error('Analysis result image storage failed:', storageError.message);
+      }
     }
 
     return json({ image: response.image });
