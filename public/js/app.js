@@ -1,4 +1,5 @@
 let selectedFile = null;
+let selectedOriginalFile = null;
 let currentPreset = 'actionfigure';
 let currentScene = 'studio';
 
@@ -147,6 +148,7 @@ async function handleFile(file) {
     return;
   }
 
+  selectedOriginalFile = file;
   const compressed = await compressImage(file, 512);
   selectedFile = compressed;
   const url = URL.createObjectURL(compressed);
@@ -188,6 +190,7 @@ function compressImage(file, maxSize) {
 
 function clearImage() {
   selectedFile = null;
+  selectedOriginalFile = null;
   fileInput.value = '';
   preview.style.display = 'none';
   uploadZone.style.display = '';
@@ -222,6 +225,7 @@ async function generate() {
     formData.append('style', currentPreset);
     formData.append('scene', currentScene);
     formData.append('image_0', selectedFile);
+    if (selectedOriginalFile) formData.append('source_image', selectedOriginalFile);
     formData.append('save_for_analysis', document.getElementById('saveForAnalysis')?.checked ? '1' : '0');
 
     const res = await fetch(base + '/api/generate', {
