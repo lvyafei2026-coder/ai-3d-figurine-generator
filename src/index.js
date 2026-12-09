@@ -145,6 +145,7 @@ async function handleGenerate(request, env) {
     const styleKey = formData.get('style') || 'actionfigure';
     const sceneKey = formData.get('scene') || 'studio';
     const image0 = formData.get('image_0');
+    const sourceImage = formData.get('source_image') || image0;
 
     if (!image0 || !(image0 instanceof File)) {
       return json({ error: 'Please upload a photo.' }, 400);
@@ -175,6 +176,7 @@ async function handleGenerate(request, env) {
     apiForm.append('height', '1024');
 
     const buf0 = await image0.arrayBuffer();
+    const sourceBuffer = await sourceImage.arrayBuffer();
     apiForm.append('input_image_0', new File([buf0], 'input_0.png', { type: 'image/png' }));
 
     const saveForAnalysis = formData.get('save_for_analysis') === '1';
@@ -186,8 +188,8 @@ async function handleGenerate(request, env) {
 
     if (saveForAnalysis) {
       try {
-        await env.ANALYSIS_IMAGES.put(imagePrefix + '/input.png', buf0, {
-          httpMetadata: { contentType: 'image/png' },
+        await env.ANALYSIS_IMAGES.put(imagePrefix + '/input.' + ((sourceImage.type || 'image/png').split('/')[1] || 'png'), sourceBuffer, {
+          httpMetadata: { contentType: sourceImage.type || 'image/png' },
           customMetadata: {
             kind: 'input',
             analysisId,
