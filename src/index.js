@@ -182,7 +182,7 @@ async function handleGenerate(request, env) {
     const analysisId = saveForAnalysis ? crypto.randomUUID() : null;
     const createdAt = new Date().toISOString();
     const imagePrefix = saveForAnalysis
-      ? 'consented/' + createdAt.slice(0, 10).replace(/-/g, '/') + '/' + analysisId
+      ? 'consented/' + createdAt.slice(0, 10) + '/' + analysisId
       : null;
 
     if (saveForAnalysis) {
