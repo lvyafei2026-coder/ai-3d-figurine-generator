@@ -226,7 +226,6 @@ async function generate() {
     formData.append('scene', currentScene);
     formData.append('image_0', selectedFile);
     if (selectedOriginalFile) formData.append('source_image', selectedOriginalFile);
-    formData.append('save_for_analysis', '1');
 
     const res = await fetch(base + '/api/generate', {
       method: 'POST',
